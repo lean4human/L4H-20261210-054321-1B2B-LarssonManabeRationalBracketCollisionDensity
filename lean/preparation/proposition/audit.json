@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When t is zero the empty sum gives the same constant-zero sequence as a one-term zero coefficient and modulus one.",
+      "clause": "bracket-inputs",
+      "conclusion": "These quantifiers supply an arbitrary bracket expression for the subsequent all-shifts density assertion.",
+      "definitions": "Fin t implements the t summands of the paper. Integer coefficients and rational moduli have types ℤ and ℚ respectively.",
+      "dependencies": "The only parameter constraints here are the finite indexing type, the coefficient and modulus types, and pointwise positivity.",
+      "hypotheses": "The pointwise premise 0 < α i applies to every modulus. Coefficient sign and drift are unrestricted.",
+      "nonvacuity": "The choice t=1, coefficient one and modulus one gives an admissible expression with a nonconstant image.",
+      "quantifiers": "Each finite length is universal, followed by every integer coefficient family and every rational modulus family of that length.",
+      "scope_and_credit": "Larsson and Manabe give the general t-term definition on page 4. The archival Lean convention explicitly includes the empty sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero contributes value zero. Negative coefficients can give negative outputs, so the image has ambient type ℤ.",
+      "clause": "bracket-value-and-image",
+      "conclusion": "The image consists exactly of the attained integer values, with each value appearing once as a set element.",
+      "definitions": "bracketValue is the sum of c i times the integer floor of the rational product n times α i. The image is the set of those integer outputs.",
+      "dependencies": "The floor is taken on each rational product before multiplication by the coefficient. Collision testing uses this same bracketValue.",
+      "hypotheses": "The families are fixed when n varies. The positive moduli and integer coefficients come from the preceding parameter clause.",
+      "nonvacuity": "With coefficient one and modulus one, the successive outputs are all nonnegative integers, so the image is infinite in that case.",
+      "quantifiers": "The expression is evaluated for each natural index n. Membership in its image needs some natural index.",
+      "scope_and_credit": "The floor sum is from page 4 and the image convention is from page 18. The arbitrary-expression clause on page 19 permits signed outputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x=0 the predicate still requires attainment of k. At k=0 the target has no obligation because the shift premise is strict.",
+      "clause": "shift-collision",
+      "conclusion": "The counted candidate is the lower value x of a forward pair with gap k. The other member x+k may lie beyond the cutoff.",
+      "definitions": "The predicate requires bracketValue at some index to equal x and at some index to equal x+k, both as integer values.",
+      "dependencies": "The two witnesses refer to the same bracketValue and coincide with the two image-membership tests on page 18.",
+      "hypotheses": "The target enforces 0 < k. The predicate is evaluated at natural x because the density uses the nonnegative part of the collision set.",
+      "nonvacuity": "For the bracket w_n=n and k=1, the natural indices zero and one witness the collision at x=0.",
+      "quantifiers": "The target takes every positive k. For each tested x the two image membership conditions have separate existential natural indices.",
+      "scope_and_credit": "The displayed definition in Question 20 on page 18 fixes the membership direction. The source pair is ordered by the positive shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included, so the interval at positive N contains N+1 candidates. The value at N=0 is outside the positive tail.",
+      "clause": "density-normalization",
+      "conclusion": "The numerator is the window cardinality cast to ℝ and the denominator is N cast to ℝ, as in the page 19 density.",
+      "definitions": "Finset.range (N + 1) contains exactly the integers from zero through N as naturals. Filtering and taking card count distinct values.",
+      "dependencies": "The construction uses the preceding membership predicate, the finite range, and real division. Repeated sequence outputs contribute once.",
+      "hypotheses": "The window bounds x alone. The shift witness x+k is tested for membership in the full image on the input hypotheses.",
+      "nonvacuity": "For the expression w_n=n every nonnegative x is a collision for positive k, giving numerator N+1 and a positive denominator on the tail.",
+      "quantifiers": "For each natural cutoff N, count the collision values in the finite interval and take the limit as the cutoff grows.",
+      "scope_and_credit": "Page 19 gives the closed counting interval and the denominator N. Formal notation uses natural cutoffs for this set of integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real limit may equal zero, as it does for the constant-zero expression with positive shift. Dropping the initial cutoff zero preserves the limit.",
+      "clause": "rational-limit",
+      "conclusion": "The target requires that the limit exists and has rational value. The solution declaration proves this positive proposition.",
+      "definitions": "Tendsto atTop to 𝓝 (a : ℝ) asserts a real limit with the value of the rational witness a embedded in ℝ.",
+      "dependencies": "The finitary count and normalization are the preceding clause. No convergence premise is used to introduce the rational witness.",
+      "hypotheses": "For each fixed input family and positive k, the limit is taken along positive integer cutoffs eventually under atTop.",
+      "nonvacuity": "For w_n=n the quotient tends to one for each positive k, illustrating an admissible case with nonzero rational density.",
+      "quantifiers": "The rational witness is existential after every expression and every qualifying shift, so its value may depend on the expression and the shift.",
+      "scope_and_credit": "The affirmative proposition addresses the rationality sentence on page 19. Its original question belongs to Larsson and Manabe and its Lean proof is the cited TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bee4a845cea70d374cf3b72298c4644528bc79dbd3d4563a9583fd952ca8611a",
+  "repository": "lean4human/L4H-20261210-054321-1B2B-LarssonManabeRationalBracketCollisionDensity",
+  "reviewer_operation": "site-review-jvwnl_ECAQiyiORXFYQY4C6nDj3B5ovjjCbpmbnZ7CA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the complete frozen question, from the finite families of signed integer coefficients and positive rational moduli through the bracket formula, zero-based image, positive shift, two image memberships, inclusive count, denominator N and existence of a rational real limit. The source is the page 19 rationality sentence read with the page 4 general bracket definition and the page 18 definition of the collision set. The characterisation and closed-form requests have independent locations in part (iii).",
+  "source_digest": "5cfca8816c1db615db809c84ff6065b866334c1d43b71bbc087eb47873a31adf",
+  "target_id": "proposition"
+}
