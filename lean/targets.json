@@ -24,6 +24,30 @@
           "value": "本题询问括号表达式的值域与其固定平移的交集是否具有有理的渐近频率，系数允许取正值或负值。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty expression is the constant-zero bracket, representable with one zero coefficient. The window includes both endpoints. The positive cutoff tail under atTop has the same limit as the natural cutoff sequence.",
+        "correspondence": {
+          "conclusion": "For every such bracket expression and shift, the cardinality within the inclusive interval divided by the cutoff tends to a real number with rational value.",
+          "correspondence": "bracketValue realizes the floor sum, isBracketCollision realizes the two membership tests, and wishpool_target_prop asserts Tendsto with a rational witness.",
+          "definitions": "The bracket is the finite signed integer linear combination of rational floors on page 4. The collision criterion is the pair of image memberships x and x+k on page 18.",
+          "hypotheses": "The arbitrary bracket expression has integer coefficients and strictly positive rational moduli. The shift is a positive integer, and sequence indices start at zero.",
+          "reviewer": "site-review-jvwnl_ECAQiyiORXFYQY4C6nDj3B5ovjjCbpmbnZ7CA",
+          "scope": "The frozen proposition answers the rationality subquestion in part (iii). The paper states the characterisation and closed-form requests separately.",
+          "source_statement": "Additive Subtraction Games, arXiv:2603.10414v2, page 19, Question 20(iii), asks “Is it always rational?” directly after the collision-density limit."
+        },
+        "dependencies": "The target uses Mathlib finite sums, floors, integer and rational casts, filtered natural intervals, and real convergence. The solution cites the fixed TrureTuring theorem independently of the statement.",
+        "domains": "Lengths and sequence indices are natural numbers, coefficients are integers, moduli are positive rationals, and positive integer shifts are represented by positive naturals. Image values are integers and normalised counts are real.",
+        "evidence": {
+          "audit_sha256": "e5d8992ba50f24f6484d27fe8a02fd242bfef28592b515e677b0680b059ce0cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bee4a845cea70d374cf3b72298c4644528bc79dbd3d4563a9583fd952ca8611a"
+        },
+        "nonvacuity": "A single coefficient and modulus both equal to one give w_n=n, with all nonnegative values colliding for every positive shift and density one.",
+        "preparer": "site-publication-897ac0b863c9362c02fe57fee782ffad9de53dcb",
+        "reviewer": "site-review-jvwnl_ECAQiyiORXFYQY4C6nDj3B5ovjjCbpmbnZ7CA",
+        "source_sha256": "5cfca8816c1db615db809c84ff6065b866334c1d43b71bbc087eb47873a31adf",
+        "target_digest": "95aab851353c25347cb6a1d7ce820cde8a2caf05b8c7408a0788812ff4ebfaff"
+      },
       "source": {
         "authors": [
           "Urban Larsson",
@@ -35,7 +59,7 @@
         "revision": "897ac0b863c9362c02fe57fee782ffad9de53dcb",
         "sha256": "5cfca8816c1db615db809c84ff6065b866334c1d43b71bbc087eb47873a31adf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "95aab851353c25347cb6a1d7ce820cde8a2caf05b8c7408a0788812ff4ebfaff"
     }
   }

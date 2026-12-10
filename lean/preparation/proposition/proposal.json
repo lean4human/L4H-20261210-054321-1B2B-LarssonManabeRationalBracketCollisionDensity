@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t$ be a nonnegative integer. For each $i=1,\\ldots,t$, take an integer coefficient $c_i$ and a positive rational modulus $\\alpha_i$.",
+      "id": "bracket-inputs",
+      "lean_fragment": "∀ (t : ℕ) (c : Fin t → ℤ) (α : Fin t → ℚ), (∀ i, 0 < α i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$w_n=\\sum_{i=1}^{t} c_i\\lfloor n\\alpha_i\\rfloor\\qquad(n=0,1,2,\\ldots),$$\nand let $W=\\{w_n:n\\ge 0\\}\\subseteq\\mathbb{Z}$ be its image set.",
+      "id": "bracket-value-and-image",
+      "lean_fragment": "def bracketValue {t : ℕ} (c : Fin t → ℤ) (α : Fin t → ℚ) (n : ℕ) : ℤ :=\n  ∑ i, c i * ⌊(n : ℚ) * α i⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $k$, define\n$$C(k)=\\{x\\in W:x+k\\in W\\}.$$",
+      "id": "shift-collision",
+      "lean_fragment": "def isBracketCollision {t : ℕ} (c : Fin t → ℤ) (α : Fin t → ℚ) (k x : ℕ) : Prop :=\n  (∃ n : ℕ, bracketValue c α n = (x : ℤ)) ∧\n    (∃ n : ℕ, bracketValue c α n = ((x + k : ℕ) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the limit\n$$\\rho(k)=\\lim_{N\\to\\infty}\\frac{|C(k)\\cap\\{0,1,\\ldots,N\\}|}{N}$$",
+      "id": "density-normalization",
+      "lean_fragment": "(fun N : ℕ => (((Finset.range (N + 1)).filter (isBracketCollision c α k)).card : ℝ) / (N : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exist and belong to $\\mathbb{Q}$ for every such expression and every positive integer $k$? Here $N$ tends to infinity through positive integers.",
+      "id": "rational-limit",
+      "lean_fragment": "    ∀ k : ℕ, 0 < k → ∃ a : ℚ, Tendsto\n      (fun N : ℕ => (((Finset.range (N + 1)).filter (isBracketCollision c α k)).card : ℝ) / (N : ℝ))\n      atTop (𝓝 (a : ℝ))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-897ac0b863c9362c02fe57fee782ffad9de53dcb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses existence of a real limit with a rational value for every bracket expression and positive shift, counting the distinct collision values from zero through the cutoff.",
+      "credit": "Urban Larsson and Hikaru Manabe pose the question in arXiv:2603.10414v2, Question 20(iii). The fixed TrureTuring theorem RationalBracketCollisionDensity.result supplies the formal proof.",
+      "motivation": "Larsson and Manabe ask whether the integer image of a finite rational bracket expression has a rational frequency of collisions with a fixed positive shift.",
+      "statement": "Let $t$ be a nonnegative integer. For each $i=1,\\ldots,t$, take an integer coefficient $c_i$ and a positive rational modulus $\\alpha_i$. Set\n$$w_n=\\sum_{i=1}^{t} c_i\\lfloor n\\alpha_i\\rfloor\\qquad(n=0,1,2,\\ldots),$$\nand let $W=\\{w_n:n\\ge 0\\}\\subseteq\\mathbb{Z}$ be its image set. For a positive integer $k$, define\n$$C(k)=\\{x\\in W:x+k\\in W\\}.$$\nDoes the limit\n$$\\rho(k)=\\lim_{N\\to\\infty}\\frac{|C(k)\\cap\\{0,1,\\ldots,N\\}|}{N}$$\nexist and belong to $\\mathbb{Q}$ for every such expression and every positive integer $k$? Here $N$ tends to infinity through positive integers.",
+      "title": "Rationality of collision densities of bracket expressions (Larsson–Manabe Question 20(iii))"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个表达式与每个正整数平移，计数从零到截断点的不同碰撞值，并要求对应商的实数极限存在且为有理数。",
+      "credit": "Urban Larsson 和 Hikaru Manabe 在 arXiv:2603.10414v2 的问题 20(iii) 提出此问。形式化正向证明引用 TrureTuring 固定声明 RationalBracketCollisionDensity.result。",
+      "motivation": "Larsson 和 Manabe 询问有限有理模数括号表达式的整数值域在固定正整数平移下是否总有有理的碰撞密度。",
+      "statement": "设 $t$ 为非负整数。对每个 $i=1,\\ldots,t$，取整数系数 $c_i$ 和正有理数模数 $\\alpha_i$。令\n$$w_n=\\sum_{i=1}^{t} c_i\\lfloor n\\alpha_i\\rfloor\\qquad(n=0,1,2,\\ldots),$$\n并令 $W=\\{w_n:n\\ge 0\\}\\subseteq\\mathbb{Z}$ 为该数列的值域。对任意正整数 $k$，定义\n$$C(k)=\\{x\\in W:x+k\\in W\\}.$$\n对每个这样的表达式和每个正整数 $k$，极限\n$$\\rho(k)=\\lim_{N\\to\\infty}\\frac{|C(k)\\cap\\{0,1,\\ldots,N\\}|}{N}$$\n是否存在且属于 $\\mathbb{Q}$？其中 $N$ 取正整数并趋于无穷。",
+      "title": "有理模数括号表达式的碰撞密度是否总为有理数？（Larsson–Manabe 问题 20(iii)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054321-1B2B-LarssonManabeRationalBracketCollisionDensity",
+  "review_scope": {
+    "boundary_cases": "The empty expression is the constant-zero bracket, representable with one zero coefficient. The window includes both endpoints. The positive cutoff tail under atTop has the same limit as the natural cutoff sequence.",
+    "correspondence": {
+      "conclusion": "For every such bracket expression and shift, the cardinality within the inclusive interval divided by the cutoff tends to a real number with rational value.",
+      "correspondence": "bracketValue realizes the floor sum, isBracketCollision realizes the two membership tests, and wishpool_target_prop asserts Tendsto with a rational witness.",
+      "definitions": "The bracket is the finite signed integer linear combination of rational floors on page 4. The collision criterion is the pair of image memberships x and x+k on page 18.",
+      "hypotheses": "The arbitrary bracket expression has integer coefficients and strictly positive rational moduli. The shift is a positive integer, and sequence indices start at zero.",
+      "reviewer": "site-review-jvwnl_ECAQiyiORXFYQY4C6nDj3B5ovjjCbpmbnZ7CA",
+      "scope": "The frozen proposition answers the rationality subquestion in part (iii). The paper states the characterisation and closed-form requests separately.",
+      "source_statement": "Additive Subtraction Games, arXiv:2603.10414v2, page 19, Question 20(iii), asks “Is it always rational?” directly after the collision-density limit."
+    },
+    "dependencies": "The target uses Mathlib finite sums, floors, integer and rational casts, filtered natural intervals, and real convergence. The solution cites the fixed TrureTuring theorem independently of the statement.",
+    "domains": "Lengths and sequence indices are natural numbers, coefficients are integers, moduli are positive rationals, and positive integer shifts are represented by positive naturals. Image values are integers and normalised counts are real.",
+    "nonvacuity": "A single coefficient and modulus both equal to one give w_n=n, with all nonnegative values colliding for every positive shift and density one.",
+    "preparer": "site-publication-897ac0b863c9362c02fe57fee782ffad9de53dcb",
+    "reviewer": "site-review-jvwnl_ECAQiyiORXFYQY4C6nDj3B5ovjjCbpmbnZ7CA",
+    "source_sha256": "5cfca8816c1db615db809c84ff6065b866334c1d43b71bbc087eb47873a31adf",
+    "target_digest": "95aab851353c25347cb6a1d7ce820cde8a2caf05b8c7408a0788812ff4ebfaff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Urban Larsson",
+      "Hikaru Manabe"
+    ],
+    "locator": "§7, Question 20(iii), p. 19, “Is it always rational?” The definition of C(k) is in the question setup on p. 18. The coefficient and modulus domains are in §1, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Urban Larsson and Hikaru Manabe asked the rationality question in arXiv:2603.10414v2. The cited TrureTuring declaration proves existence and rationality of the collision density for every finite bracket expression with integer coefficients and positive rational moduli and every positive shift.",
+    "revision": "897ac0b863c9362c02fe57fee782ffad9de53dcb",
+    "sha256": "5cfca8816c1db615db809c84ff6065b866334c1d43b71bbc087eb47873a31adf"
+  },
+  "source_digest": "5cfca8816c1db615db809c84ff6065b866334c1d43b71bbc087eb47873a31adf",
+  "sources": {
+    "README.md": {
+      "sha256": "5cfca8816c1db615db809c84ff6065b866334c1d43b71bbc087eb47873a31adf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology BigOperators\n\n/-- The value of a finite rational-modulus bracket expression at index n. -/\ndef bracketValue {t : ℕ} (c : Fin t → ℤ) (α : Fin t → ℚ) (n : ℕ) : ℤ :=\n  ∑ i, c i * ⌊(n : ℚ) * α i⌋\n\n/-- Both the value x and its shift x + k occur in the image of the expression. -/\ndef isBracketCollision {t : ℕ} (c : Fin t → ℤ) (α : Fin t → ℚ) (k x : ℕ) : Prop :=\n  (∃ n : ℕ, bracketValue c α n = (x : ℤ)) ∧\n    (∃ n : ℕ, bracketValue c α n = ((x + k : ℕ) : ℤ))\n\nopen Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ (t : ℕ) (c : Fin t → ℤ) (α : Fin t → ℚ), (∀ i, 0 < α i) →\n    ∀ k : ℕ, 0 < k → ∃ a : ℚ, Tendsto\n      (fun N : ℕ => (((Finset.range (N + 1)).filter (isBracketCollision c α k)).card : ℝ) / (N : ℝ))\n      atTop (𝓝 (a : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "95aab851353c25347cb6a1d7ce820cde8a2caf05b8c7408a0788812ff4ebfaff"
+  },
+  "target_id": "proposition"
+}
