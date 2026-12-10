@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054321-1B2B-LarssonManabeRationalBracketCollisionDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t$ be a nonnegative integer. For each $i=1,\\ldots,t$, take an integer coefficient $c_i$ and a positive rational modulus $\\alpha_i$. Set\n$$w_n=\\sum_{i=1}^{t} c_i\\lfloor n\\alpha_i\\rfloor\\qquad(n=0,1,2,\\ldots),$$\nand let $W=\\{w_n:n\\ge 0\\}\\subseteq\\mathbb{Z}$ be its image set. For a positive integer $k$, define\n$$C(k)=\\{x\\in W:x+k\\in W\\}.$$\nDoes the limit\n$$\\rho(k)=\\lim_{N\\to\\infty}\\frac{|C(k)\\cap\\{0,1,\\ldots,N\\}|}{N}$$\nexist and belong to $\\mathbb{Q}$ for every such expression and every positive integer $k$? Here $N$ tends to infinity through positive integers.",
+          "title": "Rationality of collision densities of bracket expressions (Larsson–Manabe Question 20(iii))",
+          "value": "The question asks whether the overlap of a bracket expression’s image with a fixed translate has a rational asymptotic frequency, including when the coefficients can have either sign."
+        },
+        "zh": {
+          "statement": "设 $t$ 为非负整数。对每个 $i=1,\\ldots,t$，取整数系数 $c_i$ 和正有理数模数 $\\alpha_i$。令\n$$w_n=\\sum_{i=1}^{t} c_i\\lfloor n\\alpha_i\\rfloor\\qquad(n=0,1,2,\\ldots),$$\n并令 $W=\\{w_n:n\\ge 0\\}\\subseteq\\mathbb{Z}$ 为该数列的值域。对任意正整数 $k$，定义\n$$C(k)=\\{x\\in W:x+k\\in W\\}.$$\n对每个这样的表达式和每个正整数 $k$，极限\n$$\\rho(k)=\\lim_{N\\to\\infty}\\frac{|C(k)\\cap\\{0,1,\\ldots,N\\}|}{N}$$\n是否存在且属于 $\\mathbb{Q}$？其中 $N$ 取正整数并趋于无穷。",
+          "title": "有理模数括号表达式的碰撞密度是否总为有理数？（Larsson–Manabe 问题 20(iii)）",
+          "value": "本题询问括号表达式的值域与其固定平移的交集是否具有有理的渐近频率，系数允许取正值或负值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Urban Larsson",
+          "Hikaru Manabe"
+        ],
+        "locator": "§7, Question 20(iii), p. 19, “Is it always rational?” The definition of C(k) is in the question setup on p. 18. The coefficient and modulus domains are in §1, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Urban Larsson and Hikaru Manabe asked the rationality question in arXiv:2603.10414v2. The cited TrureTuring declaration proves existence and rationality of the collision density for every finite bracket expression with integer coefficients and positive rational moduli and every positive shift.",
+        "revision": "897ac0b863c9362c02fe57fee782ffad9de53dcb",
+        "sha256": "5cfca8816c1db615db809c84ff6065b866334c1d43b71bbc087eb47873a31adf"
+      },
+      "state": "preparing",
+      "target_digest": "95aab851353c25347cb6a1d7ce820cde8a2caf05b8c7408a0788812ff4ebfaff"
+    }
+  }
 }
